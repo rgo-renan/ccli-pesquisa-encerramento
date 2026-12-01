@@ -296,8 +296,8 @@ function calcular() {
   LINHAS = RESP.map((r) => {
     const ov = OV[r.id] || {};
     let match = null;
-    if (ov.vinculoManual) { const a = BASE.gestao?.alunos.find((x) => x.n === ov.vinculoManual); if (a) match = { aluno: a, via: "manual" }; }
-    if (!match) match = L.casarGestao(r.nome, BASE);
+    if (ov.vinculoManual) { const cands = (BASE.gestao?.alunos || []).filter((x) => x.n === ov.vinculoManual); const a = cands.find((x) => L.norm(x.idi) === L.norm(r.idioma)) || cands[0]; if (a) match = { aluno: a, via: "manual" }; }
+    if (!match) match = L.casarGestao(r.nome, BASE, r.idioma);
     const a = match?.aluno || null;
     if (a) vinculados.add(a);
     const saidaGestao = a && /cancel|evas/i.test(a.st || "");
@@ -536,7 +536,7 @@ function abrir(id) {
         <dt>Início / término</dt><dd>${l.a.ini ? new Date(l.a.ini + "T12:00").toLocaleDateString("pt-BR") : "—"} → ${l.a.ter ? new Date(l.a.ter + "T12:00").toLocaleDateString("pt-BR") : "—"}</dd>
         <dt>Motivo registrado</dt><dd>${esc(l.a.mot || "—")}</dd><dt>LTV</dt><dd>${esc(l.a.ltv ?? "—")}</dd></dl>`
         : `<div class="st">${BASE.gestao ? "Não localizado pelo nome. Vincule manualmente abaixo." : "Envie a planilha de Gestão."}</div>`}
-        <dl class="kv" style="margin-top:6px"><dt>Contato informado</dt><dd>${esc(r.email)}${r.whatsapp ? " · " + esc(r.whatsapp) : ""}</dd></dl>
+        <dl class="kv" style="margin-top:6px"><dt>Curso informado pelo aluno</dt><dd>${esc(r.idioma || "—")}</dd>${r.email ? `<dt>Contato informado</dt><dd>${esc(r.email)}${r.whatsapp ? " · " + esc(r.whatsapp) : ""}</dd>` : ""}</dl>
       </div>
       <div class="sec"><h3>Classificação da gestão</h3>
         <div class="form-g">
@@ -579,7 +579,7 @@ $("#expR").onclick = () => {
   const sim = { sim: "Sim", talvez: "Talvez", nao: "Não" };
   baixar(`encerramento_respostas_${$("#de").value}_${$("#ate").value}.xlsx`, rows.map((l) => ({
     "Protocolo": l.r.id, "Data do pedido": new Date(l.r.criadoEm).toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo" }),
-    "Aluno (formulário)": l.r.nome, "Aluno (Gestão)": l.a?.n || "", "Status Gestão": gestaoTxt(l), "E-mail": l.r.email, "WhatsApp": l.r.whatsapp,
+    "Aluno (formulário)": l.r.nome, "Aluno (Gestão)": l.a?.n || "", "Status Gestão": gestaoTxt(l), "Curso informado": l.r.idioma || "",
     "Consultor": l.a?.cons || "", "Idioma": l.a?.idi || l.r.idioma, "Nível": l.a?.niv || "", "Modalidade": l.a?.mod || "", "Vínculo": vincCurto(l), "Empresa": l.a?.emp || "",
     "Término (Gestão)": l.a?.ter || "", "Mês de saída": L.mesLabel(l.mesSaida), "Motivo na Gestão": l.a?.mot || "",
     "Motivo declarado": M[l.r.principal]?.curto, "Outro motivo (texto)": l.r.outroTexto, "Continuaria se resolvido": sim[l.r.continuaria] || "",

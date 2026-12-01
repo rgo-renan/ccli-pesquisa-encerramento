@@ -117,23 +117,15 @@
     <!-- 1 · Dados -->
     <section data-step="1" hidden>
       <h2>Seus dados</h2>
-      <p class="mut small">Usamos só para localizar o seu contrato e confirmar o encerramento com você.</p>
+      <p class="mut small">Usamos só para localizar o seu contrato.</p>
       <label class="q" for="nome">Nome completo</label>
       <input type="text" id="nome" name="nome" autocomplete="name" required>
-      <label class="q" for="email">E-mail</label>
-      <input type="email" id="email" name="email" autocomplete="email" required>
-      <label class="q" for="whatsapp">WhatsApp <span class="opt">(opcional)</span></label>
-      <input type="tel" id="whatsapp" name="whatsapp" autocomplete="tel" placeholder="(17) 99999-9999">
-      <label class="q" for="idioma">Idioma que você estuda</label>
+      <label class="q" for="idioma">Idioma do curso que você quer encerrar</label>
+      <p class="hint">Se você faz mais de um curso com a gente, os outros continuam normalmente.</p>
       <select id="idioma" name="idioma" required>
         <option value="">Selecione</option>
         <option>Inglês</option><option>Espanhol</option><option>Italiano</option><option>Francês</option><option>Português</option><option>Outro</option>
       </select>
-      <div class="q">Suas aulas são</div>
-      <div class="choices two">
-        <label class="choice"><input type="radio" name="vinculo" value="particular"><span>Contratadas por mim</span></label>
-        <label class="choice"><input type="radio" name="vinculo" value="empresa"><span>Benefício da empresa</span></label>
-      </div>
       <input class="hp" type="text" name="site" tabindex="-1" autocomplete="off" aria-hidden="true">
       <div class="err" data-err></div>
       <div class="nav"><button type="button" class="ghost" data-prev>Voltar</button><button type="button" class="btn" data-next>Continuar</button></div>
@@ -221,13 +213,12 @@
           <dt>Protocolo</dt><dd class="proto" id="rProto"></dd>
           <dt>Registrado em</dt><dd id="rData"></dd>
           <dt>Aluno</dt><dd id="rNome"></dd>
-          <dt>E-mail</dt><dd id="rEmail"></dd>
-          <dt>Idioma</dt><dd id="rIdioma"></dd>
+          <dt>Curso encerrado</dt><dd id="rIdioma"></dd>
         </dl>
       </div>
       <h2 style="font-size:17px;margin-top:22px">O que acontece agora</h2>
       <ol class="next">
-        <li><div>A equipe administrativa entra em contato pelo e-mail informado para confirmar a data da última aula e os detalhes do encerramento.</div></li>
+        <li><div>A equipe administrativa entra em contato para confirmar a data da última aula e os detalhes do encerramento.</div></li>
         <li><div>Guarde o número de protocolo. Ele é o registro oficial do seu pedido.</div></li>
         <li><div>Tudo o que você desenvolveu continua com você. Se um dia quiser retomar, é só falar com a gente.</div></li>
       </ol>
@@ -286,10 +277,8 @@
   function erro(msg){ const el = steps[atual].querySelector("[data-err]"); if (el) el.textContent = msg || ""; }
   function validar(i){
     if (i === 1) {
-      const nome = val("nome"), email = val("email");
-      if (nome.split(/\s+/).length < 2) return "Informe nome e sobrenome, como está no contrato.";
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return "Confira o e-mail.";
-      if (!val("idioma")) return "Selecione o idioma.";
+      if (val("nome").split(/\s+/).length < 2) return "Informe nome e sobrenome, como está no contrato.";
+      if (!val("idioma")) return "Selecione o idioma do curso.";
     }
     if (i === 2) {
       const p = val("principal");
@@ -327,7 +316,7 @@
     const btn = document.getElementById("enviar");
     btn.disabled = true; btn.textContent = "Registrando...";
     const dados = {
-      nome: val("nome"), email: val("email"), whatsapp: val("whatsapp"), idioma: val("idioma"), vinculo: val("vinculo") || null,
+      nome: val("nome"), idioma: val("idioma"),
       principal: val("principal"), outroTexto: val("outroTexto"), continuaria: val("continuaria") || null,
       secundarios: [...form.querySelectorAll('input[name=secundarios]:checked')].map(i => i.value),
       evolucao: +val("evolucao") || null, valor: +val("valor") || null, consultor: +val("consultor") || null,
@@ -342,7 +331,6 @@
       document.getElementById("rProto").textContent = j.id;
       document.getElementById("rData").textContent = d.toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo", dateStyle: "long", timeStyle: "short" });
       document.getElementById("rNome").textContent = dados.nome;
-      document.getElementById("rEmail").textContent = dados.email;
       document.getElementById("rIdioma").textContent = dados.idioma;
       document.title = "Comprovante " + j.id + " · CCLi";
       ir(6);

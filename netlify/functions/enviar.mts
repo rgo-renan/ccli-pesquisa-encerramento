@@ -26,11 +26,11 @@ export default async (req: Request, context: Context) => {
   if (b && b.site) return json({ ok: true, id: "ENC-OK" }); // honeypot
 
   const nome = txt(b.nome, 120);
-  const email = txt(b.email, 160).toLowerCase();
+  const idioma = txt(b.idioma, 30);
   const principal = umDe(b.principal, CODIGOS);
   const erros: string[] = [];
   if (nome.split(" ").length < 2) erros.push("Informe nome e sobrenome.");
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) erros.push("Informe um e-mail válido.");
+  if (!idioma) erros.push("Informe o idioma do curso.");
   if (!principal) erros.push("Escolha o principal motivo.");
   if (b.confirmacao !== true) erros.push("Confirme o pedido de encerramento.");
   if (erros.length) return json({ error: erros.join(" ") }, 400);
@@ -40,10 +40,8 @@ export default async (req: Request, context: Context) => {
   const registro = {
     id,
     criadoEm: agora.toISOString(),
-    nome, email,
-    whatsapp: txt(b.whatsapp, 30),
-    idioma: txt(b.idioma, 30),
-    vinculo: umDe(b.vinculo, ["empresa", "particular"]),
+    nome,
+    idioma,
     principal,
     outroTexto: longo(b.outroTexto, 500),
     continuaria: umDe(b.continuaria, ["sim", "talvez", "nao"]),

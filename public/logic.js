@@ -177,7 +177,7 @@
     return { exato, pu };
   }
   // Prefere o registro de saída (Cancelado/Evasão) quando houver homônimos
-  function casarGestao(nome, base) {
+  function casarGestao(nome, base, idioma) {
     if (!base || !base.gestao) return null;
     const idx = base._gIdx || (base._gIdx = indexar(base.gestao.alunos, (a) => a.n));
     let cands = idx.exato[norm(nome)];
@@ -194,8 +194,11 @@
     }
     if (!cands || !cands.length) return null;
     const alunos = cands.map((i) => base.gestao.alunos[i]);
-    const saida = alunos.filter((a) => /cancel|evas/i.test(a.st || ""));
-    const pool = saida.length ? saida : alunos;
+    // aluno com mais de um curso: fica com a matrícula do idioma informado
+    const doIdioma = idioma ? alunos.filter((a) => norm(a.idi) === norm(idioma)) : [];
+    const base1 = doIdioma.length ? doIdioma : alunos;
+    const saida = base1.filter((a) => /cancel|evas/i.test(a.st || ""));
+    const pool = saida.length ? saida : base1;
     pool.sort((a, b) => String(b.ter || "").localeCompare(String(a.ter || "")));
     return { aluno: pool[0], via, ambiguo: pool.length > 1 && via !== "exato" };
   }
