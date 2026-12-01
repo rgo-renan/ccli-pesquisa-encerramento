@@ -1,0 +1,11 @@
+{
+  "name": "ccli-pesquisa-encerramento",
+  "private": true,
+  "type": "module",
+  "scripts": { "local": "node test/server.mjs" },
+  "dependencies": {
+    "@netlify/blobs": "^8.1.0",
+    "@netlify/functions": "^2.8.2"
+  },
+  "devDependencies": { "esbuild": "^0.24.0" }
+}

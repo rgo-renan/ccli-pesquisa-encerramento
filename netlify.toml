@@ -1,0 +1,11 @@
+[build]
+  publish = "public"
+  command = "echo sem build"
+
+[functions]
+  node_bundler = "esbuild"
+
+[[headers]]
+  for = "/gestao/*"
+  [headers.values]
+    X-Robots-Tag = "noindex"

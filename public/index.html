@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Encerramento de contrato · CCLi</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#2b2826; --mut:#6b6763; --line:#e6e3de; --bg:#f5f4f1; --card:#fff;
+    --teal:#44b8a3; --teal-d:#23766b; --teal-dd:#1b4f4c; --mint:#e3f3ee; --mint-2:#c9e8df;
+    --bad:#b4442f; --r:14px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{font:16px/1.55 Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
+  .top{background:#fff;border-bottom:1px solid var(--line)}
+  .top .in{max-width:640px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .top img{height:34px;display:block}
+  .top span{font-size:13px;color:var(--mut)}
+  main{max-width:640px;margin:0 auto;padding:24px 20px 64px}
+  .prog{display:flex;align-items:center;gap:12px;margin:0 0 18px;font-size:13px;color:var(--mut)}
+  .prog .bar{flex:1;height:6px;background:var(--line);border-radius:6px;overflow:hidden}
+  .prog .bar i{display:block;height:100%;background:var(--teal);border-radius:6px;transition:width .35s ease}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:28px 26px;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+  h1,h2{font-family:Sora,Inter,sans-serif;letter-spacing:-.01em;line-height:1.25;margin:0 0 12px;color:var(--teal-dd)}
+  h1{font-size:26px} h2{font-size:21px}
+  p{margin:0 0 14px}
+  .lead{font-size:17px}
+  .mut{color:var(--mut)} .small{font-size:14px}
+  .assur{display:grid;gap:10px;margin:20px 0 22px;padding:0;list-style:none}
+  .assur li{display:flex;gap:12px;align-items:flex-start;background:var(--mint);border-radius:10px;padding:12px 14px;font-size:15px}
+  .assur svg{flex:0 0 20px;margin-top:2px;color:var(--teal-d)}
+  label.q,.q{display:block;font-weight:600;margin:20px 0 8px}
+  .q .opt{font-weight:400;color:var(--mut);font-size:14px}
+  .hint{font-size:13.5px;color:var(--mut);margin:-4px 0 10px}
+  input[type=text],input[type=email],input[type=tel],select,textarea{width:100%;font:inherit;color:inherit;background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;outline:none;transition:border-color .15s}
+  textarea{min-height:96px;resize:vertical}
+  input:focus,select:focus,textarea:focus{border-color:var(--teal)}
+  .choices{display:grid;gap:8px}
+  .choices.two{grid-template-columns:1fr 1fr}
+  .choice{position:relative}
+  .choice input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+  .choice span{display:flex;align-items:center;gap:12px;border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;background:#fff;cursor:pointer;transition:border-color .15s,background .15s;font-size:15px}
+  .choice span::before{content:"";flex:0 0 18px;height:18px;border:2px solid #c9c4bd;border-radius:50%;transition:all .15s}
+  .choice input[type=checkbox]+span::before{border-radius:5px}
+  .choice input:checked+span{border-color:var(--teal);background:var(--mint)}
+  .choice input:checked+span::before{border-color:var(--teal-d);background:var(--teal-d);box-shadow:inset 0 0 0 3px #fff}
+  .choice input[type=checkbox]:checked+span::before{box-shadow:none;background:var(--teal-d) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='%23fff' stroke-width='2.4' d='M3.5 8.5l3 3 6-7'/%3E%3C/svg%3E") center/12px no-repeat}
+  .choice input:focus-visible+span{outline:2px solid var(--teal);outline-offset:2px}
+  .scale{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+  .scale .choice span{justify-content:center;padding:12px 0;font-weight:600;font-family:Sora,Inter,sans-serif}
+  .scale .choice span::before{display:none}
+  .scale-ends{display:flex;justify-content:space-between;font-size:12.5px;color:var(--mut);margin-top:6px}
+  .probe{background:#faf9f7;border:1px dashed var(--mint-2);border-radius:12px;padding:4px 16px 16px;margin-top:14px}
+  .nav{display:flex;gap:10px;justify-content:space-between;align-items:center;margin-top:28px}
+  button{font:600 16px Inter,sans-serif;border-radius:10px;padding:13px 22px;cursor:pointer;border:1.5px solid transparent;transition:background .15s,opacity .15s}
+  .btn{background:var(--teal-d);color:#fff}
+  .btn:hover{background:var(--teal-dd)}
+  .btn:disabled{opacity:.6;cursor:progress}
+  .ghost{background:transparent;color:var(--teal-d);border-color:var(--line)}
+  .ghost:hover{border-color:var(--teal)}
+  .err{color:var(--bad);font-size:14px;margin-top:10px;min-height:1px}
+  .hp{position:absolute;left:-9999px;height:0;overflow:hidden}
+  .confirm{margin-top:22px;padding:16px;border:1.5px solid var(--line);border-radius:12px;background:#fcfbf9}
+  .confirm .choice span{border:0;background:transparent;padding:0;font-weight:600}
+  .confirm .choice input:checked+span{background:transparent}
+  .confirm p{margin:10px 0 0 30px}
+  /* comprovante */
+  .ok-icon{width:56px;height:56px;border-radius:50%;background:var(--mint);display:grid;place-items:center;margin-bottom:16px;color:var(--teal-d)}
+  .recibo{border:1.5px solid var(--mint-2);border-radius:12px;margin:18px 0;overflow:hidden}
+  .recibo .hd{background:var(--teal-dd);color:#fff;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+  .recibo .hd img{height:26px}
+  .recibo .hd b{font-family:Sora,sans-serif;font-size:14px;font-weight:600}
+  .recibo dl{margin:0;padding:6px 18px 12px;display:grid;grid-template-columns:auto 1fr;gap:0 16px}
+  .recibo dt,.recibo dd{padding:9px 0;border-bottom:1px solid var(--line);margin:0;font-size:15px}
+  .recibo dt{color:var(--mut)}
+  .recibo dd{font-weight:600;word-break:break-word}
+  .recibo dl > :nth-last-child(-n+2){border-bottom:0}
+  .proto{font-family:Sora,monospace;letter-spacing:.04em;color:var(--teal-dd)}
+  .next{margin:18px 0 0;padding:0;list-style:none;counter-reset:n}
+  .next li{counter-increment:n;display:flex;gap:12px;margin-bottom:12px}
+  .next li::before{content:counter(n);flex:0 0 26px;height:26px;border-radius:50%;background:var(--mint);color:var(--teal-dd);font:600 13px/26px Sora,sans-serif;text-align:center}
+  .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+  .foot{text-align:center;font-size:12.5px;color:var(--mut);margin-top:22px}
+  [hidden]{display:none!important}
+  @media (max-width:520px){ .card{padding:22px 18px} h1{font-size:23px} .choices.two{grid-template-columns:1fr} }
+  @media print{
+    body{background:#fff} .top,.prog,.actions,.foot,.noprint{display:none!important}
+    .card{border:0;box-shadow:none;padding:0}
+    .recibo .hd{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  }
+</style>
+</head>
+<body>
+<header class="top"><div class="in"><img src="logo.png" alt="CCLi Consultoria Linguística"><span>Encerramento de contrato</span></div></header>
+<main>
+  <div class="prog" id="prog" hidden><span id="progTxt"></span><div class="bar"><i id="progBar"></i></div></div>
+  <form class="card" id="form" novalidate autocomplete="on">
+
+    <!-- 0 · Abertura -->
+    <section data-step="0">
+      <h1>Vamos registrar o seu pedido de encerramento</h1>
+      <p class="lead">Este é o canal oficial da CCLi para formalizar o encerramento do seu contrato. No final você recebe um número de protocolo com data e hora, que vale como registro do pedido.</p>
+      <ul class="assur">
+        <li><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M4 10.5l4 4 8-9"/></svg><div><b>Seu pedido está garantido.</b> Ele é registrado assim que você enviar, independentemente das respostas.</div></li>
+        <li><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M10 2.5l6 2.5v4.5c0 4-2.6 6.8-6 8-3.4-1.2-6-4-6-8V5z"/></svg><div><b>Suas respostas vão para a coordenação.</b> Seu consultor não tem acesso a elas, e nada do que você escrever é usado para avaliá-lo individualmente.</div></li>
+        <li><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="2"/><path fill="none" stroke="currentColor" stroke-width="2" d="M10 6v4.5l3 2"/></svg><div><b>Leva cerca de 2 minutos.</b> Quanto mais sincero você for, mais a gente consegue melhorar a experiência de quem continua estudando.</div></li>
+      </ul>
+      <div class="nav"><span></span><button type="button" class="btn" data-next>Começar</button></div>
+    </section>
+
+    <!-- 1 · Dados -->
+    <section data-step="1" hidden>
+      <h2>Seus dados</h2>
+      <p class="mut small">Usamos só para localizar o seu contrato e confirmar o encerramento com você.</p>
+      <label class="q" for="nome">Nome completo</label>
+      <input type="text" id="nome" name="nome" autocomplete="name" required>
+      <label class="q" for="email">E-mail</label>
+      <input type="email" id="email" name="email" autocomplete="email" required>
+      <label class="q" for="whatsapp">WhatsApp <span class="opt">(opcional)</span></label>
+      <input type="tel" id="whatsapp" name="whatsapp" autocomplete="tel" placeholder="(17) 99999-9999">
+      <label class="q" for="idioma">Idioma que você estuda</label>
+      <select id="idioma" name="idioma" required>
+        <option value="">Selecione</option>
+        <option>Inglês</option><option>Espanhol</option><option>Italiano</option><option>Francês</option><option>Português</option><option>Outro</option>
+      </select>
+      <div class="q">Suas aulas são</div>
+      <div class="choices two">
+        <label class="choice"><input type="radio" name="vinculo" value="particular"><span>Contratadas por mim</span></label>
+        <label class="choice"><input type="radio" name="vinculo" value="empresa"><span>Benefício da empresa</span></label>
+      </div>
+      <input class="hp" type="text" name="site" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="err" data-err></div>
+      <div class="nav"><button type="button" class="ghost" data-prev>Voltar</button><button type="button" class="btn" data-next>Continuar</button></div>
+    </section>
+
+    <!-- 2 · Motivo principal -->
+    <section data-step="2" hidden>
+      <h2>O que mais pesou na sua decisão?</h2>
+      <p class="mut small">Escolha o motivo principal. Não existe resposta certa, e nenhuma delas muda o seu pedido.</p>
+      <div class="choices" id="motivos"></div>
+      <div id="outroBox" hidden>
+        <label class="q" for="outroTexto">Conta pra gente qual foi</label>
+        <textarea id="outroTexto" name="outroTexto" maxlength="500"></textarea>
+      </div>
+      <div class="probe" id="probe" hidden>
+        <div class="q" id="probeQ"></div>
+        <div class="choices">
+          <label class="choice"><input type="radio" name="continuaria" value="sim"><span>Sim, eu continuaria</span></label>
+          <label class="choice"><input type="radio" name="continuaria" value="talvez"><span>Talvez</span></label>
+          <label class="choice"><input type="radio" name="continuaria" value="nao"><span>Provavelmente não</span></label>
+        </div>
+      </div>
+      <div class="err" data-err></div>
+      <div class="nav"><button type="button" class="ghost" data-prev>Voltar</button><button type="button" class="btn" data-next>Continuar</button></div>
+    </section>
+
+    <!-- 3 · Fatores secundários -->
+    <section data-step="3" hidden>
+      <h2>Mais alguma coisa contribuiu?</h2>
+      <p class="mut small">Quase sempre uma decisão assim junta mais de um fator. Marque todos que fizerem sentido, ou siga em frente se não houver outro.</p>
+      <div class="choices" id="secundarios"></div>
+      <div class="nav"><button type="button" class="ghost" data-prev>Voltar</button><button type="button" class="btn" data-next>Continuar</button></div>
+    </section>
+
+    <!-- 4 · Experiência -->
+    <section data-step="4" hidden>
+      <h2>Como foi a sua experiência</h2>
+      <p class="mut small">Três toques rápidos. De 1 (pouco) a 5 (muito).</p>
+      <div class="q">Quanto você sente que evoluiu no idioma desde que começou?</div>
+      <div class="scale" data-scale="evolucao"></div>
+      <div class="scale-ends"><span>Quase nada</span><span>Muito</span></div>
+      <div class="q">As aulas valiam o tempo que você dedicava a elas?</div>
+      <div class="scale" data-scale="valor"></div>
+      <div class="scale-ends"><span>Raramente</span><span>Sempre</span></div>
+      <div class="q">Como foi a sua relação com o seu consultor?</div>
+      <p class="hint">Seu consultor não vê esta resposta.</p>
+      <div class="scale" data-scale="consultor"></div>
+      <div class="scale-ends"><span>Difícil</span><span>Excelente</span></div>
+      <label class="q" for="ficaria">O que teria feito você continuar? <span class="opt">(opcional)</span></label>
+      <textarea id="ficaria" name="ficaria" maxlength="1500" placeholder="Pode ser algo pequeno. Um horário, um formato, uma conversa no momento certo..."></textarea>
+      <div class="err" data-err></div>
+      <div class="nav"><button type="button" class="ghost" data-prev>Voltar</button><button type="button" class="btn" data-next>Continuar</button></div>
+    </section>
+
+    <!-- 5 · Fechamento -->
+    <section data-step="5" hidden>
+      <h2>Para fechar</h2>
+      <div class="q">Você voltaria a estudar com a CCLi no futuro?</div>
+      <div class="choices">
+        <label class="choice"><input type="radio" name="voltaria" value="sim"><span>Sim</span></label>
+        <label class="choice"><input type="radio" name="voltaria" value="talvez"><span>Talvez</span></label>
+        <label class="choice"><input type="radio" name="voltaria" value="nao"><span>Não</span></label>
+      </div>
+      <div class="q">Quer que alguém da coordenação converse com você sobre o que contou aqui?</div>
+      <div class="choices two">
+        <label class="choice"><input type="radio" name="contato" value="sim"><span>Sim, pode me procurar</span></label>
+        <label class="choice"><input type="radio" name="contato" value="nao"><span>Não precisa</span></label>
+      </div>
+      <div class="confirm">
+        <label class="choice"><input type="checkbox" name="confirmacao" id="confirmacao"><span>Confirmo que desejo encerrar meu contrato com a CCLi.</span></label>
+        <p class="small mut">A última aula, os prazos e eventuais pendências seguem o que está no seu contrato. A equipe administrativa confirma esses detalhes com você.</p>
+      </div>
+      <div class="err" data-err></div>
+      <div class="nav"><button type="button" class="ghost" data-prev>Voltar</button><button type="submit" class="btn" id="enviar">Registrar encerramento</button></div>
+    </section>
+
+    <!-- 6 · Comprovante -->
+    <section data-step="6" hidden>
+      <div class="ok-icon noprint"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+      <h1>Pedido registrado</h1>
+      <p class="lead">Obrigado por dedicar esse tempo. O que você contou vai direto para quem desenha a jornada dos alunos.</p>
+      <div class="recibo">
+        <div class="hd"><b>Comprovante de solicitação de encerramento</b><img src="logo-branco.png" alt="CCLi"></div>
+        <dl>
+          <dt>Protocolo</dt><dd class="proto" id="rProto"></dd>
+          <dt>Registrado em</dt><dd id="rData"></dd>
+          <dt>Aluno</dt><dd id="rNome"></dd>
+          <dt>E-mail</dt><dd id="rEmail"></dd>
+          <dt>Idioma</dt><dd id="rIdioma"></dd>
+        </dl>
+      </div>
+      <h2 style="font-size:17px;margin-top:22px">O que acontece agora</h2>
+      <ol class="next">
+        <li><div>A equipe administrativa entra em contato pelo e-mail informado para confirmar a data da última aula e os detalhes do encerramento.</div></li>
+        <li><div>Guarde o número de protocolo. Ele é o registro oficial do seu pedido.</div></li>
+        <li><div>Tudo o que você desenvolveu continua com você. Se um dia quiser retomar, é só falar com a gente.</div></li>
+      </ol>
+      <div class="actions">
+        <button type="button" class="btn" id="imprimir">Salvar comprovante em PDF</button>
+        <button type="button" class="ghost" id="copiar">Copiar protocolo</button>
+      </div>
+    </section>
+  </form>
+  <p class="foot">CCLi Consultoria Linguística</p>
+</main>
+
+<script src="logic.js"></script>
+<script>
+(function(){
+  const M = CCLI.MOTIVOS, SEC = CCLI.SECUNDARIOS;
+  const form = document.getElementById("form");
+  const steps = [...form.querySelectorAll("section[data-step]")];
+  let atual = 0;
+  const TOTAL = 5;
+
+  // motivos (ordem pensada: "tempo" não aparece primeiro para não ser a resposta automática)
+  const ordem = ["evolucao","aderencia","metodologia","consultor","motivacao","tempo","financeiro","pessoal","mudanca","corporativo","objetivo","outra_forma","outro"];
+  document.getElementById("motivos").innerHTML = ordem.map(c =>
+    `<label class="choice"><input type="radio" name="principal" value="${c}"><span>${M[c].label}</span></label>`).join("");
+  document.querySelectorAll("[data-scale]").forEach(el => {
+    const n = el.dataset.scale;
+    el.innerHTML = [1,2,3,4,5].map(v => `<label class="choice"><input type="radio" name="${n}" value="${v}" aria-label="${v}"><span>${v}</span></label>`).join("");
+  });
+
+  function renderSecundarios(){
+    const p = val("principal");
+    const box = document.getElementById("secundarios");
+    const marcados = new Set([...form.querySelectorAll('input[name=secundarios]:checked')].map(i=>i.value));
+    box.innerHTML = Object.keys(SEC).filter(c => c !== p).map(c =>
+      `<label class="choice"><input type="checkbox" name="secundarios" value="${c}" ${marcados.has(c)?"checked":""}><span>${SEC[c]}</span></label>`).join("");
+  }
+  function val(n){ const el = form.querySelector(`[name="${n}"]:checked`) || form.querySelector(`[name="${n}"]:not([type=radio]):not([type=checkbox])`); return el ? el.value.trim() : ""; }
+
+  form.addEventListener("change", e => {
+    erro("");
+    if (e.target.name === "principal") {
+      const p = e.target.value;
+      document.getElementById("outroBox").hidden = p !== "outro";
+      const probe = document.getElementById("probe");
+      if (CCLI.SONDA.includes(p)) {
+        document.getElementById("probeQ").textContent = p === "tempo"
+          ? "Se a sua agenda estivesse resolvida amanhã, você continuaria as aulas?"
+          : "Se o valor coubesse no orçamento, você continuaria as aulas?";
+        probe.hidden = false;
+        setTimeout(() => probe.scrollIntoView({ behavior: "smooth", block: "center" }), 60);
+      } else { probe.hidden = true; form.querySelectorAll("[name=continuaria]").forEach(i => i.checked = false); }
+    }
+  });
+
+  function erro(msg){ const el = steps[atual].querySelector("[data-err]"); if (el) el.textContent = msg || ""; }
+  function validar(i){
+    if (i === 1) {
+      const nome = val("nome"), email = val("email");
+      if (nome.split(/\s+/).length < 2) return "Informe nome e sobrenome, como está no contrato.";
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return "Confira o e-mail.";
+      if (!val("idioma")) return "Selecione o idioma.";
+    }
+    if (i === 2) {
+      const p = val("principal");
+      if (!p) return "Escolha o motivo principal.";
+      if (p === "outro" && !val("outroTexto")) return "Conte em poucas palavras qual foi o motivo.";
+      if (CCLI.SONDA.includes(p) && !val("continuaria")) return "Responda a pergunta logo abaixo.";
+    }
+    if (i === 4) {
+      if (!val("evolucao") || !val("valor") || !val("consultor")) return "Marque uma nota em cada uma das três perguntas.";
+    }
+    if (i === 5) {
+      if (!document.getElementById("confirmacao").checked) return "Marque a confirmação para registrar o pedido.";
+    }
+    return "";
+  }
+  function ir(i){
+    steps[atual].hidden = true; atual = i; steps[atual].hidden = false;
+    const prog = document.getElementById("prog");
+    prog.hidden = i === 0 || i === 6;
+    document.getElementById("progTxt").textContent = `Etapa ${i} de ${TOTAL}`;
+    document.getElementById("progBar").style.width = (i / TOTAL * 100) + "%";
+    if (i === 3) renderSecundarios();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    const foco = steps[atual].querySelector("h1,h2"); if (foco) { foco.tabIndex = -1; foco.focus({ preventScroll: true }); }
+  }
+  form.addEventListener("click", e => {
+    if (e.target.matches("[data-next]")) { const m = validar(atual); erro(m); if (!m) ir(atual + 1); }
+    if (e.target.matches("[data-prev]")) { erro(""); ir(atual - 1); }
+  });
+  form.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.tagName === "INPUT" && atual < 5) { e.preventDefault(); steps[atual].querySelector("[data-next]")?.click(); } });
+
+  form.addEventListener("submit", async e => {
+    e.preventDefault();
+    const m = validar(5); erro(m); if (m) return;
+    const btn = document.getElementById("enviar");
+    btn.disabled = true; btn.textContent = "Registrando...";
+    const dados = {
+      nome: val("nome"), email: val("email"), whatsapp: val("whatsapp"), idioma: val("idioma"), vinculo: val("vinculo") || null,
+      principal: val("principal"), outroTexto: val("outroTexto"), continuaria: val("continuaria") || null,
+      secundarios: [...form.querySelectorAll('input[name=secundarios]:checked')].map(i => i.value),
+      evolucao: +val("evolucao") || null, valor: +val("valor") || null, consultor: +val("consultor") || null,
+      ficaria: val("ficaria"), voltaria: val("voltaria") || null, contato: val("contato") || null,
+      confirmacao: true, site: form.site.value
+    };
+    try {
+      const r = await fetch("/api/enviar", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(dados) });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(j.error || (r.status === 429 ? "Muitas tentativas em sequência. Aguarde um minuto e tente de novo." : "Não conseguimos registrar agora."));
+      const d = new Date(j.criadoEm || Date.now());
+      document.getElementById("rProto").textContent = j.id;
+      document.getElementById("rData").textContent = d.toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo", dateStyle: "long", timeStyle: "short" });
+      document.getElementById("rNome").textContent = dados.nome;
+      document.getElementById("rEmail").textContent = dados.email;
+      document.getElementById("rIdioma").textContent = dados.idioma;
+      document.title = "Comprovante " + j.id + " · CCLi";
+      ir(6);
+    } catch (err) {
+      erro(err.message + " Se o problema continuar, fale com a equipe da CCLi.");
+      btn.disabled = false; btn.textContent = "Registrar encerramento";
+    }
+  });
+  document.getElementById("imprimir").onclick = () => window.print();
+  document.getElementById("copiar").onclick = async (e) => {
+    try { await navigator.clipboard.writeText(document.getElementById("rProto").textContent); e.target.textContent = "Protocolo copiado"; } catch {}
+  };
+})();
+</script>
+</body>
+</html>

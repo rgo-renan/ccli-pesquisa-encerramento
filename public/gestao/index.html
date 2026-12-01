@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pesquisa de encerramento · Gestão CCLi</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#2b2826; --mut:#6b6763; --line:#e6e3de; --bg:#f5f4f1; --card:#fff;
+    --teal:#44b8a3; --teal-d:#23766b; --teal-dd:#1b4f4c; --mint:#e3f3ee; --mint-2:#c9e8df;
+    --crit:#b4442f; --crit-s:#f8e1dc; --alto:#c86a2c; --alto-s:#fbe6d6; --mod:#a8851a; --mod-s:#f7efd2; --ok:#2f8f5b; --ok-s:#e1f2e8; --sem:#8a8580; --sem-s:#eeece8;
+    --e1:#23766b; --e2:#6d8fb3; --e3:#9a7fb8; --e4:#8aa35a;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{font:14px/1.5 Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
+  h1,h2,h3{font-family:Sora,Inter,sans-serif;letter-spacing:-.01em;margin:0;color:var(--teal-dd)}
+  button{font:600 13.5px Inter,sans-serif;border-radius:8px;padding:9px 14px;cursor:pointer;border:1.5px solid transparent}
+  .btn{background:var(--teal-d);color:#fff} .btn:hover{background:var(--teal-dd)}
+  .ghost{background:#fff;color:var(--teal-dd);border-color:var(--line)} .ghost:hover{border-color:var(--teal)}
+  .danger{background:#fff;color:var(--crit);border-color:var(--crit-s)}
+  input,select,textarea{font:inherit;color:inherit;background:#fff;border:1.5px solid var(--line);border-radius:8px;padding:8px 10px;outline:none}
+  input:focus,select:focus,textarea:focus{border-color:var(--teal)}
+  [hidden]{display:none!important}
+  /* login */
+  .login{min-height:100vh;display:grid;place-items:center;background:var(--teal-dd)}
+  .login .box{background:#fff;border-radius:16px;padding:32px;width:min(380px,92vw)}
+  .login img{height:40px;margin-bottom:18px}
+  .login input{width:100%;margin:14px 0 10px}
+  .login .err{color:var(--crit);font-size:13px;min-height:18px}
+  /* app */
+  header.bar{background:var(--teal-dd);color:#fff}
+  header.bar .in{max-width:1440px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;gap:18px}
+  header.bar img{height:30px}
+  header.bar .tt{font-family:Sora,sans-serif;font-weight:600;font-size:15px;opacity:.95;padding-left:16px;border-left:1px solid rgba(255,255,255,.25)}
+  header.bar .sp{flex:1}
+  header.bar .meta{font-size:12px;opacity:.75;text-align:right}
+  nav.tabs{background:#fff;border-bottom:1px solid var(--line)}
+  nav.tabs .in{max-width:1440px;margin:0 auto;padding:0 24px;display:flex;gap:4px;overflow-x:auto}
+  nav.tabs button{background:none;border:0;border-bottom:3px solid transparent;border-radius:0;padding:14px 14px 11px;color:var(--mut);white-space:nowrap}
+  nav.tabs button.on{color:var(--teal-dd);border-bottom-color:var(--teal)}
+  nav.tabs .n{display:inline-block;min-width:20px;padding:0 6px;margin-left:6px;border-radius:10px;background:var(--mint);color:var(--teal-dd);font-size:11.5px;line-height:18px}
+  main{max-width:1440px;margin:0 auto;padding:20px 24px 60px}
+  .periodo{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:18px}
+  .periodo b{font-family:Sora,sans-serif;font-weight:600;color:var(--teal-dd)}
+  .aviso{background:#fff8e6;border:1px solid #f0dfae;border-radius:10px;padding:10px 14px;margin-bottom:16px;font-size:13px}
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:18px}
+  .kpi{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+  .kpi .v{font-family:Sora,sans-serif;font-size:26px;font-weight:600;color:var(--teal-dd);line-height:1.1}
+  .kpi .l{font-size:12.5px;color:var(--mut);margin-top:4px}
+  .kpi .s{font-size:12px;color:var(--mut);margin-top:6px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media (max-width:1000px){.grid2{grid-template-columns:1fr}}
+  .panel{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+  .panel h3{font-size:14.5px;margin-bottom:4px}
+  .panel .sub{font-size:12.5px;color:var(--mut);margin-bottom:12px}
+  .bars{display:grid;gap:7px}
+  .brow{display:grid;grid-template-columns:200px 1fr 64px;align-items:center;gap:10px;font-size:12.5px}
+  .brow .lb{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .brow .tr{display:grid;gap:3px}
+  .brow .b{height:9px;border-radius:5px;min-width:2px}
+  .brow .num{text-align:right;font-variant-numeric:tabular-nums;color:var(--mut)}
+  .legend{display:flex;gap:14px;font-size:12px;color:var(--mut);margin-bottom:10px;flex-wrap:wrap}
+  .legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+  .filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+  .filters select,.filters input{padding:7px 9px;font-size:13px;max-width:210px}
+  .filters .sp{flex:1}
+  .tablewrap{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:auto}
+  table{border-collapse:collapse;width:100%;font-size:13px}
+  th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+  th{position:sticky;top:0;background:#faf9f7;font-weight:600;color:var(--mut);font-size:12px;white-space:nowrap;cursor:pointer;user-select:none}
+  th.sorted::after{content:" ▾"} th.sorted.asc::after{content:" ▴"}
+  tbody tr{cursor:pointer} tbody tr:hover{background:#fafdfc}
+  td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .nm{font-weight:600} .nm small{display:block;font-weight:400;color:var(--mut);font-size:12px}
+  .tag{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11.5px;font-weight:600;white-space:nowrap;line-height:18px}
+  .r-critico{background:var(--crit-s);color:var(--crit)} .r-alto{background:var(--alto-s);color:var(--alto)} .r-moderado{background:var(--mod-s);color:var(--mod)} .r-ok{background:var(--ok-s);color:var(--ok)} .r-sem{background:var(--sem-s);color:var(--sem)}
+  .s-encoberto{background:#fde9d9;color:#a24a12} .s-atencao{background:#fbf1d0;color:#86680c} .s-coerente{background:var(--sem-s);color:var(--mut)}
+  .e1{background:#dff1ec;color:var(--e1)} .e2{background:#e6edf5;color:#3f5f82} .e3{background:#efe9f6;color:#6b4f8d} .e4{background:#edf3e3;color:#56702b} .e0{background:var(--sem-s);color:var(--mut)}
+  .st{font-size:12px;color:var(--mut)}
+  .empty{padding:40px;text-align:center;color:var(--mut)}
+  .warn{color:var(--alto);font-size:12px}
+  /* drawer */
+  .shade{position:fixed;inset:0;background:rgba(20,30,28,.35);z-index:20}
+  .drawer{position:fixed;top:0;right:0;bottom:0;width:min(620px,100vw);background:#fff;z-index:21;overflow:auto;box-shadow:-8px 0 30px rgba(0,0,0,.12)}
+  .drawer .hd{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line);padding:16px 22px;display:flex;align-items:flex-start;gap:12px;z-index:2}
+  .drawer .hd h2{font-size:18px}
+  .drawer .hd .x{margin-left:auto}
+  .drawer .bd{padding:18px 22px 40px}
+  .sec{margin-bottom:22px}
+  .sec h3{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut);margin-bottom:10px;font-family:Inter,sans-serif;font-weight:600}
+  dl.kv{display:grid;grid-template-columns:170px 1fr;gap:0;margin:0}
+  dl.kv dt,dl.kv dd{margin:0;padding:7px 0;border-bottom:1px solid #f0eeea;font-size:13px}
+  dl.kv dt{color:var(--mut)}
+  .sinais{margin:8px 0 0;padding-left:18px;font-size:13px}
+  .quote{background:var(--mint);border-radius:10px;padding:12px 14px;font-size:13.5px;white-space:pre-wrap}
+  .months{display:grid;grid-template-columns:repeat(12,1fr);gap:4px}
+  .months div{text-align:center;font-size:11px;color:var(--mut)}
+  .months span{display:block;border-radius:6px;padding:8px 0;font-weight:600;font-size:11.5px;color:#fff;margin-bottom:3px}
+  .form-g{display:grid;gap:10px}
+  .form-g label{font-size:12.5px;color:var(--mut);display:grid;gap:4px}
+  .form-g textarea{min-height:70px}
+  .ok-msg{color:var(--ok);font-size:12.5px}
+  /* bases */
+  .up{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media (max-width:900px){.up{grid-template-columns:1fr}}
+  .drop{border:2px dashed var(--mint-2);border-radius:12px;padding:22px;text-align:center;background:#fbfdfc}
+  .drop input{display:block;margin:12px auto 0}
+  .linkbox{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .linkbox code{background:var(--mint);padding:8px 12px;border-radius:8px;font-size:13px}
+  .comentarios{display:grid;gap:8px;max-height:380px;overflow:auto}
+  .comentarios .c{border-left:3px solid var(--teal);padding:4px 10px;font-size:13px}
+  .comentarios .c small{display:block;color:var(--mut);font-size:11.5px}
+  .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--teal-dd);color:#fff;padding:10px 18px;border-radius:10px;z-index:40;font-size:13px}
+</style>
+</head>
+<body>
+<div class="login" id="login">
+  <form class="box" id="loginForm">
+    <img src="/logo.png" alt="CCLi">
+    <h1 style="font-size:19px">Pesquisa de encerramento</h1>
+    <p style="color:var(--mut);margin:6px 0 0">Painel da gestão. Digite a chave de acesso.</p>
+    <input type="password" id="chave" placeholder="Chave de acesso" autocomplete="current-password">
+    <div class="err" id="loginErr"></div>
+    <button class="btn" style="width:100%">Entrar</button>
+  </form>
+</div>
+
+<div id="app" hidden>
+  <header class="bar"><div class="in">
+    <img src="/logo-branco.png" alt="CCLi"><span class="tt">Pesquisa de encerramento · Gestão</span><span class="sp"></span>
+    <div class="meta" id="metaBases"></div>
+    <button class="ghost" id="recarregar" style="padding:7px 12px">Atualizar</button>
+  </div></header>
+  <nav class="tabs"><div class="in">
+    <button data-tab="visao" class="on">Visão geral</button>
+    <button data-tab="respostas">Respostas<span class="n" id="nResp">0</span></button>
+    <button data-tab="sem">Saídas sem formulário<span class="n" id="nSem">0</span></button>
+    <button data-tab="bases">Planilhas e link</button>
+  </div></nav>
+  <main>
+    <div class="periodo">
+      <b>Período de saída</b>
+      <select id="de"></select><span>até</span><select id="ate"></select>
+      <span class="st" id="perTxt"></span>
+    </div>
+    <div class="aviso" id="avisoBase" hidden></div>
+
+    <section data-pane="visao">
+      <div class="kpis" id="kpis"></div>
+      <div class="grid2">
+        <div class="panel"><h3>Motivo declarado x motivo provável</h3><div class="sub">O provável cruza a contraprova ("se o tempo estivesse resolvido…"), os fatores secundários e as notas.</div>
+          <div class="legend"><span><i style="background:#b9b4ad"></i>Declarado</span><span><i style="background:var(--teal-d)"></i>Provável</span></div><div class="bars" id="chMotivos"></div></div>
+        <div class="panel"><h3>Risco no fechamento do mês anterior à saída</h3><div class="sub">Classificação pela frequência no último mês fechado antes do pedido.</div>
+          <div class="legend"><span><i style="background:var(--teal-d)"></i>Com formulário</span><span><i style="background:#b9b4ad"></i>Todas as saídas da Gestão</span></div><div class="bars" id="chRisco"></div></div>
+        <div class="panel"><h3>Esferas de controlabilidade</h3><div class="sub">Pelo motivo provável da pesquisa, comparado com o motivo registrado na Gestão para os mesmos alunos.</div>
+          <div class="legend"><span><i style="background:#b9b4ad"></i>Gestão</span><span><i style="background:var(--teal-d)"></i>Pesquisa</span></div><div class="bars" id="chEsfera"></div></div>
+        <div class="panel"><h3>Notas médias da experiência</h3><div class="sub">De 1 a 5. Comparação entre quem declarou tempo e os demais.</div><div class="bars" id="chNotas"></div></div>
+      </div>
+      <div class="panel" style="margin-top:14px"><h3>O que teria feito o aluno continuar</h3><div class="sub">Respostas abertas mais recentes do período.</div><div class="comentarios" id="comentarios"></div></div>
+    </section>
+
+    <section data-pane="respostas" hidden>
+      <div class="filters" id="filtrosR">
+        <input type="search" id="fBusca" placeholder="Buscar aluno ou protocolo">
+        <select id="fDecl"><option value="">Motivo declarado</option></select>
+        <select id="fProv"><option value="">Motivo provável</option></select>
+        <select id="fSinal"><option value="">Sinal</option><option value="encoberto">Motivo encoberto</option><option value="atencao">Atenção</option><option value="coerente">Coerente</option></select>
+        <select id="fEsf"><option value="">Esfera</option><option value="1">Esfera 1</option><option value="2">Esfera 2</option><option value="3">Esfera 3</option><option value="4">Esfera 4</option></select>
+        <select id="fRisco"><option value="">Risco antes da saída</option></select>
+        <select id="fCons"><option value="">Consultor</option></select>
+        <select id="fIdioma"><option value="">Idioma</option></select>
+        <select id="fVinc"><option value="">Vínculo</option></select>
+        <select id="fStatus"><option value="">Tratamento</option></select>
+        <select id="fMatch"><option value="">Gestão</option><option value="ok">Localizado na Gestão</option><option value="ativo">Ainda Ativo na Gestão</option><option value="nao">Não localizado</option></select>
+        <span class="sp"></span>
+        <button class="ghost" id="limparR">Limpar</button>
+        <button class="btn" id="expR">Exportar planilha</button>
+      </div>
+      <div class="tablewrap"><table id="tR"></table></div>
+    </section>
+
+    <section data-pane="sem" hidden>
+      <p class="st" style="margin:0 0 12px">Alunos com status Cancelado ou Evasão na Gestão, com término no período, e sem formulário vinculado. Use para cobrar o preenchimento no fluxo de cancelamento.</p>
+      <div class="filters">
+        <input type="search" id="sBusca" placeholder="Buscar aluno">
+        <select id="sMot"><option value="">Motivo na Gestão</option></select>
+        <select id="sRisco"><option value="">Risco antes da saída</option></select>
+        <select id="sCons"><option value="">Consultor</option></select>
+        <select id="sVinc"><option value="">Vínculo</option></select>
+        <span class="sp"></span>
+        <button class="btn" id="expS">Exportar planilha</button>
+      </div>
+      <div class="tablewrap"><table id="tS"></table></div>
+    </section>
+
+    <section data-pane="bases" hidden>
+      <div class="panel" style="margin-bottom:14px">
+        <h3>Link do formulário para o aluno</h3>
+        <div class="sub">Envie este link no fluxo de cancelamento. O aluno recebe o protocolo ao final.</div>
+        <div class="linkbox"><code id="linkForm"></code><button class="ghost" id="copiarLink">Copiar link</button><a class="ghost" id="abrirForm" target="_blank" rel="noopener" style="text-decoration:none;padding:9px 14px;border:1.5px solid var(--line);border-radius:8px;font-weight:600;color:var(--teal-dd)">Abrir</a></div>
+      </div>
+      <div class="up">
+        <div class="panel">
+          <h3>Planilha de Gestão Geral</h3><div class="sub" id="metaG">Nenhuma enviada.</div>
+          <div class="drop">Arquivo <b>2026 Gestão Geral *.xlsx</b> (aba Alunos)<input type="file" id="upG" accept=".xlsx,.xls"></div>
+        </div>
+        <div class="panel">
+          <h3>Planilha de Frequência</h3><div class="sub" id="metaF">Nenhuma enviada.</div>
+          <div class="drop">Arquivo <b>Frequencia-2026.xlsx</b> (abas Jan26, Fev26...)<input type="file" id="upF" accept=".xlsx,.xls"></div>
+        </div>
+      </div>
+      <div class="panel" style="margin-top:14px">
+        <h3>Como o painel classifica</h3>
+        <div class="sub" style="margin:0">
+          <p><b>Motivo provável.</b> Quando o aluno declara tempo ou financeiro, o painel olha a contraprova ("se isso estivesse resolvido, você continuaria?"), os fatores secundários marcados e as notas. Resposta "talvez" ou "não", fator controlável marcado ou nota 1–2 em evolução, valor ou consultor tornam o caso <b>motivo encoberto</b>, e o provável passa a ser o fator mais forte (ordem: fator controlável marcado, evolução baixa, valor baixo, consultor). Para os demais motivos, os mesmos sinais geram <b>atenção</b> sem trocar o motivo. A gestão pode corrigir o motivo final em cada resposta.</p>
+          <p><b>Risco antes da saída.</b> Calculado no fechamento do mês anterior ao término: crítico (média 2m &lt;40% ou último mês &lt;30%), alto (média 2m 40–50% ou último mês &lt;50%), moderado (média 2m 50–60% ou aluno novo &lt;60%). "Sem registro" = o aluno não aparece na frequência daquele mês.</p>
+          <p><b>Combinado com o aluno.</b> O formulário promete que o consultor não vê as respostas e que elas não são usadas para avaliá-lo individualmente. O painel não traz ranking por consultor por esse motivo.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div id="drawerWrap" hidden><div class="shade" id="shade"></div><aside class="drawer" id="drawer"></aside></div>
+
+<script src="/vendor/xlsx.full.min.js"></script>
+<script src="/logic.js"></script>
+<script>
+(function(){
+"use strict";
+const L = CCLI, M = L.MOTIVOS;
+const INICIO_PESQUISA = "2026-12";
+const STATUS = ["Pendente", "Em contato", "Tratado", "Revertido", "Sem ação"];
+const $ = (s, el = document) => el.querySelector(s);
+const esc = (s) => String(s == null ? "" : s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const pct = (v) => (v == null ? "—" : Math.round(v * 100) + "%");
+const store = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch {} }, del(k) { try { localStorage.removeItem(k); } catch {} } };
+let CHAVE = store.get("enc_chave") || "";
+let BASE = { gestao: null, frequencia: null, meta: {} }, RESP = [], OV = {}, LINHAS = [], SEM = [];
+
+function toast(t) { const d = document.createElement("div"); d.className = "toast"; d.textContent = t; document.body.appendChild(d); setTimeout(() => d.remove(), 2600); }
+async function api(path, opt = {}) {
+  const r = await fetch("/api/" + path, { ...opt, headers: { "x-chave": CHAVE, "content-type": "application/json", ...(opt.headers || {}) } });
+  const j = await r.json().catch(() => ({}));
+  if (r.status === 401) { sair(); throw new Error("Chave inválida"); }
+  if (!r.ok) throw new Error(j.error || "Erro " + r.status);
+  return j;
+}
+function sair() { store.del("enc_chave"); CHAVE = ""; $("#app").hidden = true; $("#login").hidden = false; }
+
+// ---------- Login ----------
+$("#loginForm").addEventListener("submit", async (e) => {
+  e.preventDefault(); CHAVE = $("#chave").value.trim(); $("#loginErr").textContent = "";
+  try { await api("ping"); store.set("enc_chave", CHAVE); iniciar(); } catch (err) { $("#loginErr").textContent = err.message; }
+});
+if (CHAVE) api("ping").then(iniciar).catch(() => {});
+
+async function iniciar() {
+  $("#login").hidden = true; $("#app").hidden = false;
+  $("#linkForm").textContent = location.origin + "/"; $("#abrirForm").href = "/";
+  await carregar();
+}
+async function carregar() {
+  const [b, r] = await Promise.all([api("base"), api("respostas")]);
+  BASE = { gestao: b.gestao, frequencia: b.frequencia, meta: b.meta || {} };
+  RESP = (r.respostas || []).filter(Boolean); OV = r.gestao || {};
+  montarPeriodo(); calcular(); render();
+}
+$("#recarregar").onclick = () => carregar().then(() => toast("Dados atualizados"));
+
+// ---------- Período ----------
+function mesSP(iso) { const d = new Date(iso); const p = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Sao_Paulo", year: "numeric", month: "2-digit" }).format(d); return p.slice(0, 7); }
+function montarPeriodo() {
+  const hoje = mesSP(new Date().toISOString());
+  const meses = []; let k = "2026-01";
+  const fim = [hoje, ...RESP.map((r) => mesSP(r.criadoEm))].sort().pop();
+  while (k <= fim) { meses.push(k); let [y, m] = k.split("-").map(Number); m++; if (m > 12) { m = 1; y++; } k = y + "-" + String(m).padStart(2, "0"); }
+  const opts = meses.map((m) => `<option value="${m}">${L.mesLabel(m)}</option>`).join("");
+  const dv = $("#de").value, av = $("#ate").value;
+  $("#de").innerHTML = opts; $("#ate").innerHTML = opts;
+  $("#de").value = dv || (meses.includes(INICIO_PESQUISA) ? INICIO_PESQUISA : meses[0]);
+  $("#ate").value = av || meses[meses.length - 1];
+}
+["de", "ate"].forEach((id) => $("#" + id).addEventListener("change", () => { calcular(); render(); }));
+const noPeriodo = (k) => k && k >= $("#de").value && k <= $("#ate").value;
+
+// ---------- Cálculo ----------
+function calcular() {
+  const vinculados = new Set();
+  LINHAS = RESP.map((r) => {
+    const ov = OV[r.id] || {};
+    let match = null;
+    if (ov.vinculoManual) { const a = BASE.gestao?.alunos.find((x) => x.n === ov.vinculoManual); if (a) match = { aluno: a, via: "manual" }; }
+    if (!match) match = L.casarGestao(r.nome, BASE);
+    const a = match?.aluno || null;
+    if (a) vinculados.add(a);
+    const saidaGestao = a && /cancel|evas/i.test(a.st || "");
+    const mesSaida = saidaGestao && a.ter ? a.ter.slice(0, 7) : mesSP(r.criadoEm);
+    const perf = L.perfilFrequencia(a ? a.n : r.nome, mesSaida, BASE);
+    const cls = L.classificar(r);
+    const final = ov.motivoFinal || cls.provavel;
+    return { r, ov, a, via: match?.via || null, ambiguo: !!match?.ambiguo, saidaGestao, mesSaida, perf, cls, final, esfera: M[final]?.esfera ?? null, status: ov.status || "Pendente" };
+  });
+  SEM = [];
+  if (BASE.gestao) for (const a of BASE.gestao.alunos) {
+    if (!/cancel|evas/i.test(a.st || "") || !a.ter || vinculados.has(a)) continue;
+    const mes = a.ter.slice(0, 7);
+    SEM.push({ a, mesSaida: mes, perf: L.perfilFrequencia(a.n, mes, BASE) });
+  }
+}
+const nivelTag = (n) => `<span class="tag r-${n}">${L.NIVEL_LABEL[n]}</span>`;
+const sinalTag = (s) => `<span class="tag s-${s}">${{ encoberto: "Motivo encoberto", atencao: "Atenção", coerente: "Coerente" }[s]}</span>`;
+const esfTag = (e) => `<span class="tag e${e || 0}">${e ? "E" + e : "—"}</span>`;
+const vincCurto = (l) => { const v = (l.a?.vinc || "").toLowerCase(); if (v.includes("empresa")) return "Empresa"; if (v.includes("pessoa")) return "Pessoa física"; if (v) return l.a.vinc; return l.r.vinculo === "empresa" ? "Empresa (declarado)" : l.r.vinculo === "particular" ? "Pessoa física (declarado)" : "—"; };
+const gestaoTxt = (l) => !l.a ? "Não localizado" : l.saidaGestao ? l.a.st : "Ativo na Gestão";
+
+// ---------- Render ----------
+function render() {
+  const linhas = LINHAS.filter((l) => noPeriodo(l.mesSaida));
+  const sem = SEM.filter((s) => noPeriodo(s.mesSaida));
+  $("#nResp").textContent = linhas.length; $("#nSem").textContent = sem.length;
+  $("#perTxt").textContent = `${linhas.length} formulário(s) · ${sem.length} saída(s) sem formulário`;
+  const m = BASE.meta || {};
+  const fmt = (x) => x ? new Date(x.em).toLocaleDateString("pt-BR") : "não enviada";
+  $("#metaBases").innerHTML = `Gestão: ${fmt(m.gestao)} · Frequência: ${fmt(m.frequencia)}`;
+  $("#metaG").textContent = m.gestao ? `${m.gestao.arquivo} · enviada em ${new Date(m.gestao.em).toLocaleString("pt-BR")} · ${m.gestao.resumo}` : "Nenhuma enviada.";
+  $("#metaF").textContent = m.frequencia ? `${m.frequencia.arquivo} · enviada em ${new Date(m.frequencia.em).toLocaleString("pt-BR")} · ${m.frequencia.resumo}` : "Nenhuma enviada.";
+  const av = $("#avisoBase");
+  av.hidden = !!(BASE.gestao && BASE.frequencia);
+  av.innerHTML = "Envie a planilha de Gestão e a de Frequência na aba <b>Planilhas e link</b> para cruzar consultor, frequência, risco e as saídas sem formulário.";
+  renderVisao(linhas, sem); preencherFiltros(); renderRespostas(); renderSem();
+}
+
+function barras(el, itens, max) {
+  max = max || Math.max(1, ...itens.flatMap((i) => i.vals.map((v) => v.v)));
+  el.innerHTML = itens.length ? itens.map((i) => `<div class="brow"><span class="lb" title="${esc(i.label)}">${esc(i.label)}</span><span class="tr">${i.vals.map((v) => `<span class="b" style="width:${(v.v / max) * 100}%;background:${v.c}"></span>`).join("")}</span><span class="num">${i.vals.map((v) => v.t ?? v.v).join(" · ")}</span></div>`).join("") : `<div class="st">Sem dados no período.</div>`;
+}
+function renderVisao(linhas, sem) {
+  const n = linhas.length, tot = n + sem.length;
+  const comGestao = linhas.filter((l) => l.saidaGestao).length;
+  const tempo = linhas.filter((l) => l.r.principal === "tempo");
+  const tempoEnc = tempo.filter((l) => l.cls.sinal === "encoberto");
+  const sondados = linhas.filter((l) => L.SONDA.includes(l.r.principal));
+  const enc = sondados.filter((l) => l.cls.sinal === "encoberto");
+  const risco = linhas.filter((l) => ["moderado", "alto", "critico"].includes(l.perf.riscoAntes.nivel));
+  const e1 = linhas.filter((l) => l.esfera === 1);
+  const volta = linhas.filter((l) => ["sim", "talvez"].includes(l.r.voltaria));
+  const contato = linhas.filter((l) => l.r.contato === "sim" && l.status === "Pendente");
+  const p = (a, b) => (b ? Math.round((a / b) * 100) + "%" : "—");
+  const k = [
+    [n, "Formulários no período", `${linhas.filter((l) => !l.saidaGestao).length} ainda sem baixa na Gestão`],
+    [p(n, tot), "Cobertura das saídas", `${comGestao} de ${comGestao + sem.length} saídas da Gestão com formulário`],
+    [p(tempo.length, n), "Declararam tempo", `${tempo.length} aluno(s)`],
+    [p(tempoEnc.length, tempo.length), "Tempo com motivo encoberto", `${enc.length} de ${sondados.length} entre tempo + financeiro`],
+    [p(e1.length, n), "Motivo provável controlável (E1)", `${e1.length} aluno(s)`],
+    [p(risco.length, n), "Estavam em risco antes da saída", `pela frequência do mês anterior`],
+    [p(volta.length, n), "Voltariam (sim ou talvez)", `${linhas.filter((l) => l.r.voltaria === "sim").length} com "sim"`],
+    [contato.length, "Pediram conversa e estão pendentes", "status Pendente"],
+  ];
+  $("#kpis").innerHTML = k.map(([v, l, s]) => `<div class="kpi"><div class="v">${v}</div><div class="l">${l}</div><div class="s">${s}</div></div>`).join("");
+
+  const cont = (arr, f) => arr.reduce((o, x) => { const k = f(x); if (k != null) o[k] = (o[k] || 0) + 1; return o; }, {});
+  const dec = cont(linhas, (l) => l.r.principal), prov = cont(linhas, (l) => l.final);
+  const cods = Object.keys(M).filter((c) => dec[c] || prov[c]).sort((a, b) => (dec[b] || 0) + (prov[b] || 0) - (dec[a] || 0) - (prov[a] || 0));
+  barras($("#chMotivos"), cods.map((c) => ({ label: M[c].curto, vals: [{ v: dec[c] || 0, c: "#b9b4ad" }, { v: prov[c] || 0, c: "var(--teal-d)" }] })));
+
+  const rf = cont(linhas, (l) => l.perf.riscoAntes.nivel), rg = cont([...linhas.filter((l) => l.saidaGestao), ...sem], (x) => x.perf.riscoAntes.nivel);
+  const totG = linhas.filter((l) => l.saidaGestao).length + sem.length;
+  barras($("#chRisco"), ["critico", "alto", "moderado", "ok", "sem"].map((nv) => ({ label: L.NIVEL_LABEL[nv], vals: [
+    { v: n ? (rf[nv] || 0) / n : 0, c: "var(--teal-d)", t: (rf[nv] || 0) },
+    { v: totG ? (rg[nv] || 0) / totG : 0, c: "#b9b4ad", t: (rg[nv] || 0) }] })), 1);
+
+  const gEsf = cont(linhas.filter((l) => l.a), (l) => { const m = String(l.a.esf || l.a.mot || "").match(/\((\d)\)/); return m ? m[1] : null; });
+  const pEsf = cont(linhas.filter((l) => l.a), (l) => l.esfera);
+  barras($("#chEsfera"), [1, 2, 3, 4].map((e) => ({ label: L.ESFERAS[e], vals: [{ v: gEsf[e] || 0, c: "#b9b4ad" }, { v: pEsf[e] || 0, c: "var(--teal-d)" }] })));
+
+  const media = (arr, k) => { const v = arr.map((l) => l.r[k]).filter((x) => x); return v.length ? v.reduce((a, b) => a + b, 0) / v.length : 0; };
+  const outros = linhas.filter((l) => l.r.principal !== "tempo");
+  barras($("#chNotas"), [["evolucao", "Evolução percebida"], ["valor", "Aulas valiam o tempo"], ["consultor", "Relação com consultor"]].map(([k, lb]) => ({ label: lb, vals: [
+    { v: media(tempo, k), c: "#c86a2c", t: media(tempo, k).toFixed(1) }, { v: media(outros, k), c: "var(--teal-d)", t: media(outros, k).toFixed(1) }] })), 5);
+  if (!$("#legNotas")) $("#chNotas").insertAdjacentHTML("beforebegin", `<div class="legend" id="legNotas"><span><i style="background:#c86a2c"></i>Declararam tempo</span><span><i style="background:var(--teal-d)"></i>Demais motivos</span></div>`);
+
+  const com = linhas.filter((l) => l.r.ficaria).sort((a, b) => b.r.criadoEm.localeCompare(a.r.criadoEm)).slice(0, 30);
+  $("#comentarios").innerHTML = com.length ? com.map((l) => `<div class="c">${esc(l.r.ficaria)}<small>${esc(M[l.r.principal]?.curto)} · ${new Date(l.r.criadoEm).toLocaleDateString("pt-BR")}</small></div>`).join("") : `<div class="st">Nenhum comentário no período.</div>`;
+}
+
+// ---------- Tabela de respostas ----------
+let sortR = { k: "data", asc: false }, sortS = { k: "ter", asc: false };
+const colR = [
+  ["data", "Pedido", (l) => l.r.criadoEm],
+  ["nome", "Aluno", (l) => l.r.nome],
+  ["cons", "Consultor", (l) => l.a?.cons || ""],
+  ["decl", "Declarado", (l) => M[l.r.principal]?.curto],
+  ["prov", "Provável", (l) => M[l.final]?.curto],
+  ["esf", "Esfera", (l) => l.esfera || 9],
+  ["fs", "Freq. mês saída", (l) => l.perf.freqSaida ?? -1],
+  ["fm", "Média 2026", (l) => l.perf.media2026 ?? -1],
+  ["risco", "Risco antes", (l) => L.NIVEIS.indexOf(l.perf.riscoAntes.nivel)],
+  ["maior", "Maior risco 2026", (l) => L.NIVEIS.indexOf(l.perf.maiorRisco2026)],
+  ["st", "Tratamento", (l) => l.status],
+];
+function opts(sel, valores, rotulo) { const el = $(sel); const v = el.value; el.innerHTML = `<option value="">${rotulo}</option>` + valores.map(([k, t]) => `<option value="${esc(k)}">${esc(t)}</option>`).join(""); el.value = valores.some(([k]) => k === v) ? v : ""; }
+function preencherFiltros() {
+  const uniq = (arr) => [...new Set(arr.filter(Boolean))].sort((a, b) => a.localeCompare(b, "pt-BR")).map((x) => [x, x]);
+  const cods = Object.keys(M).filter((c) => !M[c].interno).map((c) => [c, M[c].curto]);
+  opts("#fDecl", cods, "Motivo declarado");
+  opts("#fProv", Object.keys(M).map((c) => [c, M[c].curto]), "Motivo provável");
+  const niveis = ["critico", "alto", "moderado", "ok", "sem"].map((n) => [n, L.NIVEL_LABEL[n]]);
+  opts("#fRisco", niveis, "Risco antes da saída"); opts("#sRisco", niveis, "Risco antes da saída");
+  opts("#fCons", uniq(LINHAS.map((l) => l.a?.cons)), "Consultor");
+  opts("#fIdioma", uniq(LINHAS.map((l) => l.a?.idi || l.r.idioma)), "Idioma");
+  opts("#fVinc", uniq(LINHAS.map(vincCurto)), "Vínculo");
+  opts("#fStatus", STATUS.map((s) => [s, s]), "Tratamento");
+  opts("#sMot", uniq(SEM.map((s) => s.a.mot)), "Motivo na Gestão");
+  opts("#sCons", uniq(SEM.map((s) => s.a.cons)), "Consultor");
+  opts("#sVinc", uniq(SEM.map((s) => s.a.vinc)), "Vínculo");
+}
+function filtradasR() {
+  const q = L.norm($("#fBusca").value), f = (id) => $(id).value;
+  return LINHAS.filter((l) => noPeriodo(l.mesSaida)
+    && (!q || L.norm(l.r.nome + " " + l.r.id + " " + (l.a?.n || "")).includes(q))
+    && (!f("#fDecl") || l.r.principal === f("#fDecl"))
+    && (!f("#fProv") || l.final === f("#fProv"))
+    && (!f("#fSinal") || l.cls.sinal === f("#fSinal"))
+    && (!f("#fEsf") || String(l.esfera) === f("#fEsf"))
+    && (!f("#fRisco") || l.perf.riscoAntes.nivel === f("#fRisco"))
+    && (!f("#fCons") || l.a?.cons === f("#fCons"))
+    && (!f("#fIdioma") || (l.a?.idi || l.r.idioma) === f("#fIdioma"))
+    && (!f("#fVinc") || vincCurto(l) === f("#fVinc"))
+    && (!f("#fStatus") || l.status === f("#fStatus"))
+    && (!f("#fMatch") || (f("#fMatch") === "ok" ? l.saidaGestao : f("#fMatch") === "ativo" ? l.a && !l.saidaGestao : !l.a)));
+}
+function ordenar(arr, cols, s) {
+  const c = cols.find((x) => x[0] === s.k); if (!c) return arr;
+  return arr.sort((a, b) => { const x = c[2](a), y = c[2](b); const r = typeof x === "number" && typeof y === "number" ? x - y : String(x ?? "").localeCompare(String(y ?? ""), "pt-BR"); return s.asc ? r : -r; });
+}
+function thead(cols, s) { return `<thead><tr>${cols.map(([k, t]) => `<th data-k="${k}" class="${s.k === k ? "sorted" + (s.asc ? " asc" : "") : ""}">${t}</th>`).join("")}</tr></thead>`; }
+function renderRespostas() {
+  const rows = ordenar(filtradasR(), colR, sortR);
+  $("#tR").innerHTML = thead(colR, sortR) + `<tbody>${rows.map((l) => `<tr data-id="${l.r.id}">
+    <td>${new Date(l.r.criadoEm).toLocaleDateString("pt-BR")}<br><span class="st">${l.r.id}</span></td>
+    <td class="nm">${esc(l.r.nome)}<small>${[l.a?.idi || l.r.idioma, vincCurto(l)].filter((x) => x && x !== "—").map(esc).join(" · ")}${!l.a ? '<br><span class="warn">não localizado na Gestão</span>' : !l.saidaGestao ? '<br><span class="warn">ativo na Gestão</span>' : ""}</small></td>
+    <td>${esc(l.a?.cons || "—")}</td>
+    <td>${esc(M[l.r.principal]?.curto)}${l.r.continuaria ? `<br><span class="st">continuaria: ${{ sim: "sim", talvez: "talvez", nao: "não" }[l.r.continuaria]}</span>` : ""}</td>
+    <td>${esc(M[l.final]?.curto)}<br>${l.ov.motivoFinal ? '<span class="tag e0">ajustado pela gestão</span>' : sinalTag(l.cls.sinal)}</td>
+    <td>${esfTag(l.esfera)}</td>
+    <td class="num">${pct(l.perf.freqSaida)}${l.perf.saidaParcial ? '<br><span class="st">parcial</span>' : ""}</td>
+    <td class="num">${pct(l.perf.media2026)}</td>
+    <td>${nivelTag(l.perf.riscoAntes.nivel)}<br><span class="st">${L.mesLabel(l.perf.mesRef)}</span></td>
+    <td>${nivelTag(l.perf.maiorRisco2026)}</td>
+    <td><span class="st">${esc(l.status)}</span>${l.r.contato === "sim" ? '<br><span class="tag e1">pediu conversa</span>' : ""}</td></tr>`).join("")}</tbody>`;
+  if (!rows.length) $("#tR").innerHTML += `<tbody><tr><td colspan="${colR.length}" class="empty">Nenhuma resposta com esses filtros.</td></tr></tbody>`;
+}
+$("#tR").addEventListener("click", (e) => {
+  const th = e.target.closest("th"); if (th) { sortR = { k: th.dataset.k, asc: sortR.k === th.dataset.k ? !sortR.asc : false }; return renderRespostas(); }
+  const tr = e.target.closest("tr[data-id]"); if (tr) abrir(tr.dataset.id);
+});
+$("#filtrosR").addEventListener("input", renderRespostas);
+$("#limparR").onclick = () => { $("#filtrosR").querySelectorAll("select,input").forEach((x) => (x.value = "")); renderRespostas(); };
+
+// ---------- Saídas sem formulário ----------
+const colS = [
+  ["ter", "Término", (s) => s.a.ter],
+  ["nome", "Aluno", (s) => s.a.n],
+  ["cons", "Consultor", (s) => s.a.cons || ""],
+  ["vinc", "Vínculo", (s) => s.a.vinc || ""],
+  ["mot", "Motivo na Gestão", (s) => s.a.mot || ""],
+  ["fs", "Freq. mês saída", (s) => s.perf.freqSaida ?? -1],
+  ["fm", "Média 2026", (s) => s.perf.media2026 ?? -1],
+  ["risco", "Risco antes", (s) => L.NIVEIS.indexOf(s.perf.riscoAntes.nivel)],
+  ["maior", "Maior risco 2026", (s) => L.NIVEIS.indexOf(s.perf.maiorRisco2026)],
+];
+function filtradasS() {
+  const q = L.norm($("#sBusca").value), f = (id) => $(id).value;
+  return SEM.filter((s) => noPeriodo(s.mesSaida) && (!q || L.norm(s.a.n).includes(q)) && (!f("#sMot") || s.a.mot === f("#sMot"))
+    && (!f("#sRisco") || s.perf.riscoAntes.nivel === f("#sRisco")) && (!f("#sCons") || s.a.cons === f("#sCons")) && (!f("#sVinc") || s.a.vinc === f("#sVinc")));
+}
+function renderSem() {
+  const rows = ordenar(filtradasS(), colS, sortS);
+  $("#tS").innerHTML = thead(colS, sortS) + `<tbody>${rows.map((s) => `<tr>
+    <td>${s.a.ter ? new Date(s.a.ter + "T12:00").toLocaleDateString("pt-BR") : "—"}</td>
+    <td class="nm">${esc(s.a.n)}<small>${esc(s.a.idi || "")} · ${esc(s.a.mod || "")}</small></td>
+    <td>${esc(s.a.cons || "—")}</td><td>${esc(s.a.vinc || "—")}</td><td>${esc(s.a.mot || "—")}</td>
+    <td class="num">${pct(s.perf.freqSaida)}</td><td class="num">${pct(s.perf.media2026)}</td>
+    <td>${nivelTag(s.perf.riscoAntes.nivel)}<br><span class="st">${L.mesLabel(s.perf.mesRef)}</span></td><td>${nivelTag(s.perf.maiorRisco2026)}</td></tr>`).join("")}</tbody>`;
+  if (!rows.length) $("#tS").innerHTML += `<tbody><tr><td colspan="${colS.length}" class="empty">${BASE.gestao ? "Nenhuma saída sem formulário no período." : "Envie a planilha de Gestão para ver as saídas."}</td></tr></tbody>`;
+}
+$("#tS").addEventListener("click", (e) => { const th = e.target.closest("th"); if (th) { sortS = { k: th.dataset.k, asc: sortS.k === th.dataset.k ? !sortS.asc : false }; renderSem(); } });
+document.querySelector('[data-pane="sem"] .filters').addEventListener("input", renderSem);
+
+// ---------- Detalhe ----------
+function corFreq(v) { return v == null ? "#d8d4ce" : v < 0.3 ? "var(--crit)" : v < 0.5 ? "var(--alto)" : v < 0.6 ? "var(--mod)" : "var(--ok)"; }
+function abrir(id) {
+  const l = LINHAS.find((x) => x.r.id === id); if (!l) return;
+  const r = l.r, serie = L.serieFrequencia(l.a ? l.a.n : r.nome, BASE) || {};
+  const ano = "2026";
+  const meses = Array.from({ length: 12 }, (_, i) => ano + "-" + String(i + 1).padStart(2, "0"));
+  const notas = (v) => (v ? `<b>${v}</b>/5` : "—");
+  const sim = { sim: "Sim", talvez: "Talvez", nao: "Não" };
+  $("#drawer").innerHTML = `
+    <div class="hd"><div><h2>${esc(r.nome)}</h2><div class="st">${r.id} · ${new Date(r.criadoEm).toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo" })}</div></div><button class="ghost x" id="fechar">Fechar</button></div>
+    <div class="bd">
+      <div class="sec"><h3>Leitura do caso</h3>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px">${sinalTag(l.cls.sinal)} ${esfTag(l.esfera)} ${nivelTag(l.perf.riscoAntes.nivel)}</div>
+        <dl class="kv">
+          <dt>Motivo declarado</dt><dd>${esc(M[r.principal]?.curto)}${r.outroTexto ? `: “${esc(r.outroTexto)}”` : ""}</dd>
+          ${r.continuaria ? `<dt>Continuaria se resolvido</dt><dd>${sim[r.continuaria]}</dd>` : ""}
+          <dt>Motivo provável</dt><dd>${esc(l.cls.provavelLabel)}</dd>
+          <dt>Fatores secundários</dt><dd>${(r.secundarios || []).map((c) => esc(L.SECUNDARIOS[c])).join(", ") || "Nenhum"}</dd>
+        </dl>
+        ${l.cls.sinais.length ? `<ul class="sinais">${l.cls.sinais.map((s) => `<li>${esc(s)}</li>`).join("")}</ul>` : ""}
+      </div>
+      <div class="sec"><h3>Experiência</h3><dl class="kv">
+        <dt>Evolução percebida</dt><dd>${notas(r.evolucao)}</dd><dt>Aulas valiam o tempo</dt><dd>${notas(r.valor)}</dd><dt>Relação com consultor</dt><dd>${notas(r.consultor)}</dd>
+        <dt>Voltaria à CCLi</dt><dd>${sim[r.voltaria] || "—"}</dd><dt>Pediu conversa</dt><dd>${r.contato === "sim" ? "<b>Sim</b>" : r.contato === "nao" ? "Não" : "—"}</dd></dl>
+        ${r.ficaria ? `<div class="q" style="margin:12px 0 6px;font-size:12.5px;color:var(--mut)">O que teria feito continuar</div><div class="quote">${esc(r.ficaria)}</div>` : ""}
+      </div>
+      <div class="sec"><h3>Frequência 2026</h3>
+        ${Object.keys(serie).length ? `<div class="months">${meses.map((k) => `<div><span style="background:${corFreq(serie[k])}">${serie[k] == null ? "·" : Math.round(serie[k] * 100)}</span>${L.mesLabel(k).slice(0, 3)}</div>`).join("")}</div>
+        <dl class="kv" style="margin-top:10px"><dt>Mês de saída</dt><dd>${L.mesLabel(l.mesSaida)} · ${pct(l.perf.freqSaida)}${l.perf.saidaParcial ? " (mês parcial)" : ""}</dd><dt>Média 2026</dt><dd>${pct(l.perf.media2026)}</dd>
+        <dt>Risco em ${L.mesLabel(l.perf.mesRef)}</dt><dd>${nivelTag(l.perf.riscoAntes.nivel)} ${l.perf.riscoAntes.media != null ? `média 2m ${pct(l.perf.riscoAntes.media)} · último ${pct(l.perf.riscoAntes.ult)}` : l.perf.riscoAntes.novo ? "aluno novo" : ""}</dd>
+        <dt>Meses em risco em 2026</dt><dd>${l.perf.mesesEmRisco.map((x) => `${L.mesLabel(x.mes)} ${L.NIVEL_LABEL[x.nivel].toLowerCase()}`).join(", ") || "Nenhum"}</dd></dl>`
+        : `<div class="st">${BASE.frequencia ? "Aluno não encontrado na planilha de frequência." : "Envie a planilha de frequência."}</div>`}
+      </div>
+      <div class="sec"><h3>Gestão Geral</h3>${l.a ? `<dl class="kv">
+        <dt>Nome na Gestão</dt><dd>${esc(l.a.n)} <span class="st">(${esc(l.via)}${l.ambiguo ? ", conferir" : ""})</span></dd>
+        <dt>Status</dt><dd>${esc(l.a.st)}${!l.saidaGestao ? ' <span class="warn">sem baixa registrada</span>' : ""}</dd>
+        <dt>Consultor</dt><dd>${esc(l.a.cons || "—")}</dd><dt>Idioma / nível</dt><dd>${esc(l.a.idi || "—")} · ${esc(l.a.niv || "—")}</dd>
+        <dt>Modalidade</dt><dd>${esc(l.a.mod || "—")} · ${esc(l.a.tipo || "")}</dd><dt>Vínculo</dt><dd>${esc(l.a.vinc || "—")} ${l.a.emp && l.a.emp.length > 2 ? "· " + esc(l.a.emp) : ""}</dd>
+        <dt>Início / término</dt><dd>${l.a.ini ? new Date(l.a.ini + "T12:00").toLocaleDateString("pt-BR") : "—"} → ${l.a.ter ? new Date(l.a.ter + "T12:00").toLocaleDateString("pt-BR") : "—"}</dd>
+        <dt>Motivo registrado</dt><dd>${esc(l.a.mot || "—")}</dd><dt>LTV</dt><dd>${esc(l.a.ltv ?? "—")}</dd></dl>`
+        : `<div class="st">${BASE.gestao ? "Não localizado pelo nome. Vincule manualmente abaixo." : "Envie a planilha de Gestão."}</div>`}
+        <dl class="kv" style="margin-top:6px"><dt>Contato informado</dt><dd>${esc(r.email)}${r.whatsapp ? " · " + esc(r.whatsapp) : ""}</dd></dl>
+      </div>
+      <div class="sec"><h3>Classificação da gestão</h3>
+        <div class="form-g">
+          <label>Motivo final<select id="dMot"><option value="">Usar o provável (${esc(l.cls.provavelLabel)})</option>${Object.keys(M).map((c) => `<option value="${c}" ${l.ov.motivoFinal === c ? "selected" : ""}>${esc(M[c].curto)}${M[c].esfera ? " · E" + M[c].esfera : ""}</option>`).join("")}</select></label>
+          <label>Tratamento<select id="dSt">${STATUS.map((s) => `<option ${l.status === s ? "selected" : ""}>${s}</option>`).join("")}</select></label>
+          <label>Vincular a aluno da Gestão<input id="dVinc" list="dlAlunos" value="${esc(l.ov.vinculoManual || "")}" placeholder="${esc(l.a?.n || "Digite o nome como está na Gestão")}"><datalist id="dlAlunos">${(BASE.gestao?.alunos || []).map((a) => `<option value="${esc(a.n)}">`).join("")}</datalist></label>
+          <label>Nota interna<textarea id="dNota">${esc(l.ov.nota || "")}</textarea></label>
+          <div style="display:flex;gap:8px;align-items:center"><button class="btn" id="dSalvar">Salvar</button><span class="ok-msg" id="dOk"></span><span style="flex:1"></span><button class="danger" id="dExcluir">Excluir resposta</button></div>
+        </div>
+      </div>
+    </div>`;
+  $("#drawerWrap").hidden = false;
+  $("#fechar").onclick = fechar;
+  $("#dSalvar").onclick = async () => {
+    const corpo = { motivoFinal: $("#dMot").value, status: $("#dSt").value, nota: $("#dNota").value, vinculoManual: $("#dVinc").value.trim() };
+    try { const j = await api("classificacao?id=" + encodeURIComponent(id), { method: "PUT", body: JSON.stringify(corpo) }); OV[id] = j.data; calcular(); render(); abrir(id); $("#dOk").textContent = "Salvo"; } catch (e) { alertMsg(e.message); }
+  };
+  $("#dExcluir").onclick = async () => {
+    const b = $("#dExcluir");
+    if (b.dataset.conf !== "1") { b.dataset.conf = "1"; b.textContent = "Clique de novo para excluir"; return; }
+    try { await api("resposta?id=" + encodeURIComponent(id), { method: "DELETE" }); RESP = RESP.filter((x) => x.id !== id); delete OV[id]; fechar(); calcular(); render(); toast("Resposta excluída"); } catch (e) { alertMsg(e.message); }
+  };
+}
+function alertMsg(m) { toast(m); }
+function fechar() { $("#drawerWrap").hidden = true; }
+$("#shade").onclick = fechar;
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") fechar(); });
+
+// ---------- Exportação ----------
+function baixar(nome, linhas, aba) {
+  const ws = XLSX.utils.json_to_sheet(linhas);
+  ws["!cols"] = Object.keys(linhas[0] || {}).map((k) => ({ wch: Math.min(48, Math.max(10, k.length + 2)) }));
+  const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, aba);
+  XLSX.writeFile(wb, nome);
+}
+const pctN = (v) => (v == null ? "" : Math.round(v * 1000) / 10);
+$("#expR").onclick = () => {
+  const rows = ordenar(filtradasR(), colR, sortR);
+  if (!rows.length) return toast("Nada para exportar");
+  const sim = { sim: "Sim", talvez: "Talvez", nao: "Não" };
+  baixar(`encerramento_respostas_${$("#de").value}_${$("#ate").value}.xlsx`, rows.map((l) => ({
+    "Protocolo": l.r.id, "Data do pedido": new Date(l.r.criadoEm).toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo" }),
+    "Aluno (formulário)": l.r.nome, "Aluno (Gestão)": l.a?.n || "", "Status Gestão": gestaoTxt(l), "E-mail": l.r.email, "WhatsApp": l.r.whatsapp,
+    "Consultor": l.a?.cons || "", "Idioma": l.a?.idi || l.r.idioma, "Nível": l.a?.niv || "", "Modalidade": l.a?.mod || "", "Vínculo": vincCurto(l), "Empresa": l.a?.emp || "",
+    "Término (Gestão)": l.a?.ter || "", "Mês de saída": L.mesLabel(l.mesSaida), "Motivo na Gestão": l.a?.mot || "",
+    "Motivo declarado": M[l.r.principal]?.curto, "Outro motivo (texto)": l.r.outroTexto, "Continuaria se resolvido": sim[l.r.continuaria] || "",
+    "Fatores secundários": (l.r.secundarios || []).map((c) => L.SECUNDARIOS[c]).join("; "),
+    "Motivo provável": l.cls.provavelLabel, "Sinal": { encoberto: "Motivo encoberto", atencao: "Atenção", coerente: "Coerente" }[l.cls.sinal], "Evidências": l.cls.sinais.join("; "),
+    "Motivo final": M[l.final]?.curto, "Esfera": l.esfera ? "E" + l.esfera : "",
+    "Nota evolução": l.r.evolucao, "Nota valor": l.r.valor, "Nota consultor": l.r.consultor, "O que faria continuar": l.r.ficaria,
+    "Voltaria": sim[l.r.voltaria] || "", "Pediu conversa": sim[l.r.contato] || "",
+    "Freq. mês saída (%)": pctN(l.perf.freqSaida), "Média 2026 (%)": pctN(l.perf.media2026),
+    "Mês de referência do risco": L.mesLabel(l.perf.mesRef), "Risco antes da saída": L.NIVEL_LABEL[l.perf.riscoAntes.nivel], "Maior risco 2026": L.NIVEL_LABEL[l.perf.maiorRisco2026],
+    "Meses em risco 2026": l.perf.mesesEmRisco.map((x) => L.mesLabel(x.mes) + " " + L.NIVEL_LABEL[x.nivel]).join("; "),
+    "Tratamento": l.status, "Nota interna": l.ov.nota || "",
+  })), "Respostas");
+};
+$("#expS").onclick = () => {
+  const rows = ordenar(filtradasS(), colS, sortS);
+  if (!rows.length) return toast("Nada para exportar");
+  baixar(`encerramento_saidas_sem_formulario_${$("#de").value}_${$("#ate").value}.xlsx`, rows.map((s) => ({
+    "Aluno": s.a.n, "Status": s.a.st, "Término": s.a.ter, "Consultor": s.a.cons || "", "Idioma": s.a.idi || "", "Modalidade": s.a.mod || "", "Vínculo": s.a.vinc || "", "Empresa": s.a.emp || "",
+    "Motivo na Gestão": s.a.mot || "", "Esfera na Gestão": s.a.esf || "", "Freq. mês saída (%)": pctN(s.perf.freqSaida), "Média 2026 (%)": pctN(s.perf.media2026),
+    "Mês de referência do risco": L.mesLabel(s.perf.mesRef), "Risco antes da saída": L.NIVEL_LABEL[s.perf.riscoAntes.nivel], "Maior risco 2026": L.NIVEL_LABEL[s.perf.maiorRisco2026],
+  })), "Sem formulário");
+};
+
+// ---------- Upload de planilhas ----------
+async function subir(input, tipo) {
+  const f = input.files[0]; if (!f) return;
+  const alvo = tipo === "gestao" ? $("#metaG") : $("#metaF");
+  alvo.textContent = "Lendo " + f.name + "...";
+  try {
+    const wb = XLSX.read(await f.arrayBuffer(), { cellDates: true });
+    let dados, resumo;
+    if (tipo === "gestao") { dados = L.parseGestao(XLSX, wb); const s = dados.alunos.filter((a) => /cancel|evas/i.test(a.st || "")).length; resumo = `${dados.alunos.length} alunos, ${s} saídas`; }
+    else { dados = L.parseFrequencia(XLSX, wb); resumo = `${dados.meses.length} meses (${L.mesLabel(dados.meses[0].key)} a ${L.mesLabel(dados.meses[dados.meses.length - 1].key)}${dados.meses.some((m) => m.parcial) ? ", último parcial" : ""})`; }
+    alvo.textContent = "Enviando...";
+    const j = await api("base?tipo=" + tipo, { method: "PUT", body: JSON.stringify({ dados, arquivo: f.name, resumo }) });
+    BASE[tipo] = dados; BASE.meta = j.meta; delete BASE._gIdx; delete BASE._fPU;
+    calcular(); render(); toast("Planilha atualizada: " + resumo);
+  } catch (e) { alvo.textContent = "Erro: " + e.message; }
+  input.value = "";
+}
+$("#upG").onchange = (e) => subir(e.target, "gestao");
+$("#upF").onchange = (e) => subir(e.target, "frequencia");
+$("#copiarLink").onclick = async () => { try { await navigator.clipboard.writeText($("#linkForm").textContent); toast("Link copiado"); } catch {} };
+
+// ---------- Abas ----------
+document.querySelector("nav.tabs").addEventListener("click", (e) => {
+  const b = e.target.closest("button[data-tab]"); if (!b) return;
+  document.querySelectorAll("nav.tabs button").forEach((x) => x.classList.toggle("on", x === b));
+  document.querySelectorAll("[data-pane]").forEach((p) => (p.hidden = p.dataset.pane !== b.dataset.tab));
+});
+})();
+</script>
+</body>
+</html>
